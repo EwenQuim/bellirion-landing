@@ -8,9 +8,22 @@
       name="description"
       content="A turn-based hex strategy game. Play it in the browser, or install it on your phone and keep playing offline."
     />
+    <script>
+      // The page ships both languages and picks one from the browser's own
+      // preferences, before the first paint: no request, no cookie, no storage.
+      (function (root) {
+        var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']
+        var french = Array.prototype.some.call(tags, function (tag) {
+          return /^fr(-|$)/i.test(tag)
+        })
+        if (french) root.lang = 'fr'
+        root.dataset.lang = french ? 'fr' : 'en'
+      })(document.documentElement)
+    </script>
     <link rel="canonical" href="https://bellirion.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/cinzel-latin-600.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#0b1713" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Bellirion" />
@@ -42,6 +55,18 @@
         --edge: rgb(243 223 168 / 22%);
       }
 
+      .fr {
+        display: none;
+      }
+
+      html[data-lang='fr'] .en {
+        display: none;
+      }
+
+      html[data-lang='fr'] .fr {
+        display: revert;
+      }
+
       * {
         box-sizing: border-box;
       }
@@ -62,7 +87,7 @@
         display: grid;
         place-content: center;
         justify-items: center;
-        gap: 1.25rem;
+        gap: 1.15rem;
         padding: 3rem 1.25rem;
         text-align: center;
       }
@@ -96,22 +121,39 @@
         max-width: 34ch;
         margin: 0;
         font-size: clamp(1rem, 3.4vw, 1.15rem);
-        color: var(--ink);
+      }
+
+      .actions {
+        display: grid;
+        justify-items: center;
+        gap: 0.85rem;
+        margin-top: 0.6rem;
+      }
+
+      .play,
+      .beta {
+        border-radius: 999px;
+        text-decoration: none;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          border-color 150ms ease;
       }
 
       .play {
-        margin-top: 0.75rem;
         padding: 0.85rem 2.4rem;
-        border-radius: 999px;
         background: linear-gradient(var(--gold), var(--gold-deep));
         color: #13261f;
         font-weight: 700;
         letter-spacing: 0.02em;
-        text-decoration: none;
         box-shadow: 0 10px 26px rgb(0 0 0 / 45%);
-        transition:
-          transform 150ms ease,
-          box-shadow 150ms ease;
+      }
+
+      .beta {
+        padding: 0.6rem 1.6rem;
+        border: 1px solid var(--edge);
+        color: var(--ink);
+        font-size: 0.95rem;
       }
 
       .play:hover,
@@ -120,17 +162,27 @@
         box-shadow: 0 14px 32px rgb(0 0 0 / 55%);
       }
 
-      .play:focus-visible {
+      .beta:hover,
+      .beta:focus-visible {
+        border-color: var(--gold);
+        transform: translateY(-1px);
+      }
+
+      .play:focus-visible,
+      .beta:focus-visible {
         outline: 2px solid var(--ink);
         outline-offset: 3px;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .play {
+        .play,
+        .beta {
           transition: none;
         }
         .play:hover,
-        .play:focus-visible {
+        .play:focus-visible,
+        .beta:hover,
+        .beta:focus-visible {
           transform: none;
         }
       }
@@ -166,19 +218,68 @@
   </head>
   <body>
     <main>
-      <img class="mark" src="/favicon.svg" alt="" width="108" height="108" />
+      <svg class="mark" viewBox="-256 -256 512 512" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+            <stop offset="0" stop-color="#1e3a30" />
+            <stop offset="1" stop-color="#0b1713" />
+          </radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3dfa8" />
+            <stop offset="1" stop-color="#c79f55" />
+          </linearGradient>
+        </defs>
+        <rect x="-256" y="-256" width="512" height="512" rx="112" fill="url(#bg)" />
+        <path
+          d="M0-170 147.2-85v170L0 170l-147.2-85v-170Z"
+          fill="url(#gold)"
+          stroke="url(#gold)"
+          stroke-width="24"
+          stroke-linejoin="round"
+        />
+        <g fill="#13261f" transform="matrix(.82 0 0 .82 0 12)">
+          <path
+            d="M-88 40-104-62-46-14 0-92 46-14 104-62 88 40Z"
+            stroke="#13261f"
+            stroke-width="18"
+            stroke-linejoin="round"
+          />
+          <rect x="-88" y="62" width="176" height="26" rx="13" />
+        </g>
+      </svg>
       <h1>Bellirion</h1>
       <p class="pitch">
-        Turn-based hex strategy. One board, a handful of units, and every move a decision you cannot take back.
+        <span class="en"
+          >Turn-based hex strategy. One board, a handful of units, and every move a decision you cannot take
+          back.</span
+        >
+        <span class="fr"
+          >Stratégie au tour par tour sur un plateau hexagonal. Une poignée d'unités, et chaque coup est une
+          décision qu'on ne reprend pas.</span
+        >
       </p>
-      <a class="play" href="https://app.bellirion.com/">Play now</a>
+      <div class="actions">
+        <a class="play" href="https://app.bellirion.com/"
+          ><span class="en">Play now</span><span class="fr">Jouer</span></a
+        >
+        <a class="beta" href="https://groups.google.com/g/bellirion-testers"
+          ><span class="en">Join the beta test</span><span class="fr">Rejoindre le test bêta</span></a
+        >
+      </div>
       <p class="note">
-        Free, no account. Add it to your home screen to keep playing offline.
+        <span class="en">Free, no account. Add it to your home screen to keep playing offline.</span>
+        <span class="fr"
+          >Gratuit, sans compte. Ajoutez-le à votre écran d'accueil pour continuer à jouer hors ligne.</span
+        >
       </p>
     </main>
     <footer>
-      <a href="https://app.bellirion.com/terms">Terms</a>
-      <a href="https://app.bellirion.com/privacy">Privacy</a>
+      <a href="https://app.bellirion.com/terms"
+        ><span class="en">Terms of use</span><span class="fr">Conditions d'utilisation</span></a
+      >
+      <a href="https://app.bellirion.com/privacy"
+        ><span class="en">Privacy policy</span><span class="fr">Règles de confidentialité</span></a
+      >
     </footer>
   </body>
 </html>

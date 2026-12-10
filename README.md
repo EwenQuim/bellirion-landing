@@ -8,6 +8,14 @@ The game itself is not here. It lives at
 [app.bellirion.com](https://app.bellirion.com), in its own repository; this page
 only introduces it and links to it, to the terms and to the privacy policy.
 
+## Languages
+
+The page ships both languages in the HTML and a dozen lines of inline script pick
+one from `navigator.languages` before the first paint, setting `<html lang>` at
+the same time. Nothing is fetched, nothing is stored, and a browser without
+JavaScript gets the English text. Adding a third language is a `<span>` per
+string and one regex in that script.
+
 ## Preview
 
 ```sh
