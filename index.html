@@ -20,6 +20,14 @@
         root.dataset.lang = french ? 'fr' : 'en'
       })(document.documentElement)
     </script>
+    <!-- Analytics: Umami, self-hosted and cookieless, so no consent banner and
+         nothing stored on the device. Deferred, and never required by the page:
+         the board and both links work if it fails to load. -->
+    <script
+      defer
+      src="https://umami.glenan.quimerch.com/script.js"
+      data-website-id="121a492b-235f-490a-8134-4909733bb990"
+    ></script>
     <link rel="canonical" href="https://bellirion.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -271,7 +279,14 @@
       <div class="panel">
         <h1>Bellirion</h1>
         <div class="row">
-        <a class="board" href="https://app.bellirion.com/" tabindex="-1" aria-hidden="true" data-bellirion-board>
+        <a
+          class="board"
+          href="https://app.bellirion.com/"
+          tabindex="-1"
+          aria-hidden="true"
+          data-bellirion-board
+          data-umami-event="board"
+        >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -34 333 272" role="img" aria-label="Bellirion board">
   <defs>
     <polygon id="hex" points="27.97,-16.15 27.97,16.15 0,32.3 -27.97,16.15 -27.97,-16.15 0,-32.3" />
@@ -405,10 +420,13 @@
                 <rect width="176" height="26" x="-88" y="62" rx="13" />
               </g>
             </svg>
-            <a class="play" href="https://app.bellirion.com/"
+            <a class="play" href="https://app.bellirion.com/" data-umami-event="play"
               ><span class="en">Play now</span><span class="fr">Jouer</span></a
             >
-            <a class="beta" href="https://groups.google.com/g/bellirion-testers"
+            <a
+              class="beta"
+              href="https://groups.google.com/g/bellirion-testers"
+              data-umami-event="beta"
               ><span class="en">Join the Android beta</span
               ><span class="fr">Participer à la bêta Android</span></a
             >
@@ -424,6 +442,19 @@
         ><span class="en">Privacy policy</span><span class="fr">Règles de confidentialité</span></a
       >
     </footer>
+    <script>
+      // Stamps what the visit already decided onto each tracked click, so a
+      // click says which copy was read and whether the board animated.
+      (function () {
+        var lang = document.documentElement.dataset.lang
+        var motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full'
+        var tracked = document.querySelectorAll('[data-umami-event]')
+        Array.prototype.forEach.call(tracked, function (el) {
+          el.setAttribute('data-umami-event-lang', lang)
+          el.setAttribute('data-umami-event-motion', motion)
+        })
+      })()
+    </script>
   
     <script type="application/json" id="bellirion-battle">{"seed":"tutorial-v2-1","setup":{"biome":"verdant","hazardsOn":false,"map":["_.....",".^..~.",".f.T.f",".~..^.","......","...f._"],"initiative":[{"side":"player","index":0},{"side":"enemy","index":0},{"side":"player","index":1},{"side":"enemy","index":1},{"side":"player","index":2},{"side":"enemy","index":2}],"player":[{"kind":"swordsman","col":2,"row":4},{"kind":"archer","col":1,"row":5},{"kind":"king","col":2,"row":5}],"enemy":[{"kind":"swordsman","col":2,"row":1},{"kind":"archer","col":3,"row":0},{"kind":"king","col":2,"row":0}]},"step":620,"hold":2200,"actions":[{"type":"special","target":{"q":2,"r":1},"destination":{"q":1,"r":2}},{"type":"move","q":2,"r":2},{"type":"move","q":1,"r":2},{"type":"special","target":{"q":0,"r":5},"destination":{"q":0,"r":4}},{"type":"move","q":-2,"r":5},{"type":"special","target":{"q":0,"r":4}},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"special","target":{"q":0,"r":4}},{"type":"endTurn"},{"type":"move","q":3,"r":1},{"type":"endTurn"},{"type":"special","target":{"q":3,"r":1},"destination":{"q":2,"r":2}},{"type":"endTurn"},{"type":"move","q":0,"r":4},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"move","q":3,"r":2},{"type":"special","target":{"q":2,"r":2}},{"type":"move","q":2,"r":1},{"type":"move","q":2,"r":2},{"type":"endTurn"},{"type":"special","target":{"q":3,"r":2}},{"type":"move","q":2,"r":0},{"type":"move","q":2,"r":4},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":0}},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"endTurn"},{"type":"move","q":2,"r":2},{"type":"endTurn"},{"type":"move","q":2,"r":1},{"type":"special","target":{"q":2,"r":4}},{"type":"move","q":2,"r":5},{"type":"endTurn"},{"type":"endTurn"},{"type":"move","q":3,"r":2},{"type":"endTurn"},{"type":"move","q":4,"r":2},{"type":"endTurn"}]}</script>
     <script defer src="/landing-board.js"></script>
