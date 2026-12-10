@@ -86,13 +86,13 @@
       main {
         display: grid;
         place-content: center;
-        padding: 1.5rem 1.25rem;
+        padding: 2rem 1.5rem;
       }
 
       .panel {
         display: grid;
         justify-items: center;
-        gap: clamp(1.5rem, 6vw, 2.75rem);
+        gap: clamp(1.75rem, 7vw, 3.25rem);
       }
 
       h1 {
@@ -142,9 +142,13 @@
 
       .actions {
         display: grid;
-        gap: 0.6rem;
+        /* Without this the rows stretch to the column's height and the mark
+           drifts away from its buttons. */
+        align-content: center;
+        gap: 0.9rem;
         justify-items: stretch;
-        width: min(100%, 320px);
+        /* Same width as the board above it, so the two columns line up. */
+        width: min(100%, 280px);
       }
 
       @media (min-width: 760px) {
@@ -160,8 +164,18 @@
         }
 
         .actions {
-          width: auto;
+          width: 260px;
         }
+      }
+
+      .mark {
+        width: 84px;
+        height: 84px;
+        justify-self: center;
+        /* Its own air, on top of the column gap: the mark stands alone between
+           the board and the buttons. */
+        margin: 1.25rem 0 1rem;
+        filter: drop-shadow(0 10px 22px rgb(0 0 0 / 45%));
       }
 
       .play,
@@ -357,6 +371,33 @@
           </svg>
         </a>
           <div class="actions">
+            <svg class="mark" viewBox="-256 -256 512 512" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="mark-bg" cx="50%" cy="38%" r="75%">
+                  <stop offset="0" stop-color="#1e3a30" /><stop offset="1" stop-color="#0b1713" />
+                </radialGradient>
+                <linearGradient id="mark-gold" x2="0" y2="1">
+                  <stop stop-color="#f3dfa8" /><stop offset="1" stop-color="#c79f55" />
+                </linearGradient>
+              </defs>
+              <rect width="512" height="512" x="-256" y="-256" fill="url(#mark-bg)" rx="112" />
+              <path
+                fill="url(#mark-gold)"
+                stroke="url(#mark-gold)"
+                stroke-linejoin="round"
+                stroke-width="24"
+                d="M0-170 147.2-85v170L0 170l-147.2-85v-170Z"
+              />
+              <g fill="#13261f" transform="matrix(.82 0 0 .82 0 12)">
+                <path
+                  stroke="#13261f"
+                  stroke-linejoin="round"
+                  stroke-width="18"
+                  d="M-88 40-104-62-46-14 0-92 46-14 104-62 88 40Z"
+                />
+                <rect width="176" height="26" x="-88" y="62" rx="13" />
+              </g>
+            </svg>
             <a class="play" href="https://app.bellirion.com/"
               ><span class="en">Play now</span><span class="fr">Jouer</span></a
             >
