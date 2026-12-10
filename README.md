@@ -1,8 +1,9 @@
 # bellirion.com
 
 The presentation page for [bellirion.com](https://bellirion.com): one static
-HTML file, no build step, no JavaScript, no external requests. GitHub Pages
-serves it from `main:/`.
+HTML file, no build step, no external requests. GitHub Pages serves it from
+`main:/`. Everything a visitor needs is in the HTML except one script that plays
+the board and the self-hosted wordmark font.
 
 The game itself is not here. It lives at
 [app.bellirion.com](https://app.bellirion.com), in its own repository; this page
@@ -29,6 +30,25 @@ Then open <http://localhost:8000>. Any static file server works.
 The mark, the app icon and the social image come from the game repository, so
 the page and the app look like the same thing. The wordmark uses Cinzel, under
 the SIL Open Font License: `fonts/OFL.txt` travels with the font file.
+
+## Board
+
+The board is the game's own: `landing-board.js` replays a recorded battle
+through the game's reducer and draws it with the game's art. It comes from the
+game repository, unreviewed here, so copy it whole:
+
+```sh
+make -C <game> landing-page
+cp <game>/client/public/landing-board.js .
+```
+
+The battle it replays is inlined in `index.html` as `#bellirion-battle`, taken
+verbatim from `<game>/client/public/landing-battle.json`, so it costs no
+request. The `<svg>` in the HTML is the same board as a still: it is what a
+visitor sees without JavaScript or with reduced motion turned on, so it must
+stay in the markup, inside the `<a class="board">`. Regenerating the still is
+`make -C <game> landing-board`, and its viewBox sets the `aspect-ratio` in
+`.board`, which reserves the box before the script runs.
 
 ## DNS
 

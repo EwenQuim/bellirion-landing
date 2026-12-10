@@ -124,6 +124,11 @@
 
       .board {
         display: block;
+        /* Reserves the board box before the script draws it. The board fills it
+           from the inside, so mounting a board with a different viewBox cannot
+           resize the page. */
+        position: relative;
+        aspect-ratio: 333 / 272;
         width: min(78vw, 280px);
         text-decoration: none;
         filter: drop-shadow(0 14px 30px rgb(0 0 0 / 45%));
@@ -132,8 +137,10 @@
 
       .board svg {
         display: block;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
+        height: 100%;
       }
 
       .board:hover {
@@ -264,111 +271,111 @@
       <div class="panel">
         <h1>Bellirion</h1>
         <div class="row">
-        <a class="board" href="https://app.bellirion.com/" tabindex="-1" aria-hidden="true">
-          <svg viewBox="-34 -34 333 272" aria-hidden="true" focusable="false">
-            <defs>
-              <polygon id="hex" points="27.97,-16.15 27.97,16.15 0,32.3 -27.97,16.15 -27.97,-16.15 0,-32.3" />
-              <linearGradient id="player-chip" x2="0" y2="1">
-                <stop stop-color="#407265" /><stop offset="1" stop-color="#193e35" />
-              </linearGradient>
-              <linearGradient id="enemy-chip" x2="0" y2="1">
-                <stop stop-color="#a35f4d" /><stop offset="1" stop-color="#623a33" />
-              </linearGradient>
-              <radialGradient id="halo">
-                <stop stop-color="#f3dfa8" stop-opacity=".38" /><stop offset="1" stop-color="#f3dfa8" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <style>
-              .chip, .arrow { transform-box: fill-box; transform-origin: center; }
-              @media (prefers-reduced-motion: no-preference) {
-                .chip { opacity: 0; animation: chip-in .45s cubic-bezier(.22,1,.36,1) forwards; }
-                .arrow { opacity: 0; animation: arrow-in .5s ease-out forwards; }
-                @keyframes chip-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
-                @keyframes arrow-in { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: none; } }
-              }
-            </style>
-              <use href="#hex" x="0" y="0" fill="#7d8963" />
-              <use href="#hex" x="58.89" y="0" fill="#7d8963" />
-              <use href="#hex" x="117.78" y="0" fill="#7d8963" />
-              <use href="#hex" x="176.67" y="0" fill="#7d8963" />
-              <use href="#hex" x="235.56" y="0" fill="#7d8963" />
-              <use href="#hex" x="29.44" y="51" fill="#7d8963" />
-              <use href="#hex" x="88.33" y="51" fill="#536e51" />
-              <use href="#hex" x="147.22" y="51" fill="#7d8963" />
-              <use href="#hex" x="206.11" y="51" fill="#4c7186" />
-              <use href="#hex" x="265" y="51" fill="#7d8963" />
-              <use href="#hex" x="0" y="102" fill="#7d8963" />
-              <use href="#hex" x="58.89" y="102" fill="#7d8963" />
-              <use href="#hex" x="117.78" y="102" fill="#7d8963" />
-              <use href="#hex" x="176.67" y="102" fill="#7d8963" />
-              <use href="#hex" x="235.56" y="102" fill="#7d8963" />
-              <use href="#hex" x="29.44" y="153" fill="#7d8963" />
-              <use href="#hex" x="88.33" y="153" fill="#4c7186" />
-              <use href="#hex" x="147.22" y="153" fill="#7d8963" />
-              <use href="#hex" x="206.11" y="153" fill="#536e51" />
-              <use href="#hex" x="265" y="153" fill="#7d8963" />
-              <use href="#hex" x="0" y="204" fill="#7d8963" />
-              <use href="#hex" x="58.89" y="204" fill="#7d8963" />
-              <use href="#hex" x="117.78" y="204" fill="#7d8963" />
-              <use href="#hex" x="176.67" y="204" fill="#7d8963" />
-              <use href="#hex" x="235.56" y="204" fill="#7d8963" />
-              <g transform="translate(117.78 102)">
-                <circle r="46" fill="url(#halo)" />
-                <circle r="22" fill="#1b1418" fill-opacity=".22" />
-                <g transform="scale(1.9) translate(-16 -17.6)">
-                  <ellipse cx="16" cy="27.5" rx="9" ry="2.2" fill="#1b1418" opacity=".45" />
-                  <rect x="8.5" y="23.5" width="15" height="3" rx="1" fill="#7d6b4f" />
-                  <path d="M10 23.5V17.5h12v6Z" fill="#8a7452" />
-                  <path d="M16 5.5 12.5 12 9.5 9.5 11 17.5h10L22.5 9.5 19.5 12Z" fill="#d9a83e" stroke="#f6dc8a" stroke-width="1" />
-                  <rect x="11" y="17.5" width="10" height="6" fill="#9c2f35" />
-                  <path d="M11 20h10" stroke="#5e1d22" stroke-width="1.2" />
-                  <circle cx="16" cy="11.5" r="1.6" fill="#f6dc8a" />
-                  <path d="M8.5 26.5h15" stroke="#5e4d34" stroke-width="1" />
-                </g>
-              </g>
-              <polygon class="arrow" points="39.6,143.9 49.2,127.1 54.7,130.3 53.6,111.2 36.5,119.8 42.0,122.9 32.3,139.7" fill="#f3dfa8" fill-opacity=".85" />
-              <polygon class="arrow" points="251.6,53.9 198.0,84.9 194.8,79.4 186.2,96.5 205.3,97.6 202.2,92.1 255.8,61.1" fill="#f09a78" fill-opacity=".85" />
-              <g transform="translate(29.44 153)"><g class="chip" style="animation-delay:120ms" transform="">
-                    <circle r="22" fill="url(#player-chip)" stroke="#b2ceaa" stroke-width="1.5" />
-                    <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
-                    
-                    <g transform="translate(-12 -15)" fill="none" stroke="#e9e5ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M20 3.5 9.5 14M20 3.5h-3.2L7.5 12.8M20 3.5v3.2l-9.3 9.3M5.5 11.5l7 7M8 16.5 3.5 21" />
-                    </g>
-                  </g></g>
-              <g transform="translate(147.22 153)"><g class="chip" style="animation-delay:190ms" transform="scale(1.15)">
-                    <circle r="22" fill="url(#player-chip)" stroke="#b2ceaa" stroke-width="1.5" />
-                    <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
-                    <circle r="24" fill="none" stroke="#f3dfa8" stroke-width="1.6" stroke-dasharray="4 4" />
-                    <g transform="translate(-12 -15)" fill="none" stroke="#f0d38e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m3 6 4 4 5-7 5 7 4-4-2 12H5L3 6ZM6 21h12" />
-                    </g>
-                  </g></g>
-              <g transform="translate(58.89 204)"><g class="chip" style="animation-delay:260ms" transform="">
-                    <circle r="22" fill="url(#player-chip)" stroke="#b2ceaa" stroke-width="1.5" />
-                    <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
-                    
-                    <g transform="translate(-12 -15)" fill="none" stroke="#e9e5ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 3c14 0 14 18 0 18V3Zm0 9h16m-4-4 4 4-4 4" />
-                    </g>
-                  </g></g>
-              <g transform="translate(117.78 0)"><g class="chip" style="animation-delay:330ms" transform="">
-                    <path d="m0-23 20 11v24L0 23-20 12v-24Z" fill="url(#enemy-chip)" stroke="#f09a78" stroke-width="1.5" />
-                    <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
-                    
-                    <g transform="translate(-12 -15)" fill="none" stroke="#ffe1d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M20 3.5 9.5 14M20 3.5h-3.2L7.5 12.8M20 3.5v3.2l-9.3 9.3M5.5 11.5l7 7M8 16.5 3.5 21" />
-                    </g>
-                  </g></g>
-              <g transform="translate(265 51)"><g class="chip" style="animation-delay:400ms" transform="">
-                    <path d="m0-23 20 11v24L0 23-20 12v-24Z" fill="url(#enemy-chip)" stroke="#f09a78" stroke-width="1.5" />
-                    <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
-                    
-                    <g transform="translate(-12 -15)" fill="none" stroke="#ffe1d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 3c14 0 14 18 0 18V3Zm0 9h16m-4-4 4 4-4 4" />
-                    </g>
-                  </g></g>
-          </svg>
+        <a class="board" href="https://app.bellirion.com/" tabindex="-1" aria-hidden="true" data-bellirion-board>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -34 333 272" role="img" aria-label="Bellirion board">
+  <defs>
+    <polygon id="hex" points="27.97,-16.15 27.97,16.15 0,32.3 -27.97,16.15 -27.97,-16.15 0,-32.3" />
+    <linearGradient id="player-chip" x2="0" y2="1">
+      <stop stop-color="#407265" /><stop offset="1" stop-color="#193e35" />
+    </linearGradient>
+    <linearGradient id="enemy-chip" x2="0" y2="1">
+      <stop stop-color="#a35f4d" /><stop offset="1" stop-color="#623a33" />
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#f3dfa8" stop-opacity=".38" /><stop offset="1" stop-color="#f3dfa8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <style>
+    .chip, .arrow { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .chip { opacity: 0; animation: chip-in .45s cubic-bezier(.22,1,.36,1) forwards; }
+      .arrow { opacity: 0; animation: arrow-in .5s ease-out forwards; }
+      @keyframes chip-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+      @keyframes arrow-in { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+    <use href="#hex" x="0" y="0" fill="#7d8963" />
+    <use href="#hex" x="58.89" y="0" fill="#7d8963" />
+    <use href="#hex" x="117.78" y="0" fill="#7d8963" />
+    <use href="#hex" x="176.67" y="0" fill="#7d8963" />
+    <use href="#hex" x="235.56" y="0" fill="#7d8963" />
+    <use href="#hex" x="29.44" y="51" fill="#7d8963" />
+    <use href="#hex" x="88.33" y="51" fill="#536e51" />
+    <use href="#hex" x="147.22" y="51" fill="#7d8963" />
+    <use href="#hex" x="206.11" y="51" fill="#4c7186" />
+    <use href="#hex" x="265" y="51" fill="#7d8963" />
+    <use href="#hex" x="0" y="102" fill="#7d8963" />
+    <use href="#hex" x="58.89" y="102" fill="#7d8963" />
+    <use href="#hex" x="117.78" y="102" fill="#7d8963" />
+    <use href="#hex" x="176.67" y="102" fill="#7d8963" />
+    <use href="#hex" x="235.56" y="102" fill="#7d8963" />
+    <use href="#hex" x="29.44" y="153" fill="#7d8963" />
+    <use href="#hex" x="88.33" y="153" fill="#4c7186" />
+    <use href="#hex" x="147.22" y="153" fill="#7d8963" />
+    <use href="#hex" x="206.11" y="153" fill="#536e51" />
+    <use href="#hex" x="265" y="153" fill="#7d8963" />
+    <use href="#hex" x="0" y="204" fill="#7d8963" />
+    <use href="#hex" x="58.89" y="204" fill="#7d8963" />
+    <use href="#hex" x="117.78" y="204" fill="#7d8963" />
+    <use href="#hex" x="176.67" y="204" fill="#7d8963" />
+    <use href="#hex" x="235.56" y="204" fill="#7d8963" />
+    <g transform="translate(117.78 102)">
+      <circle r="46" fill="url(#halo)" />
+      <circle r="22" fill="#1b1418" fill-opacity=".22" />
+      <g transform="scale(1.9) translate(-16 -17.6)">
+        <ellipse cx="16" cy="27.5" rx="9" ry="2.2" fill="#1b1418" opacity=".45" />
+        <rect x="8.5" y="23.5" width="15" height="3" rx="1" fill="#7d6b4f" />
+        <path d="M10 23.5V17.5h12v6Z" fill="#8a7452" />
+        <path d="M16 5.5 12.5 12 9.5 9.5 11 17.5h10L22.5 9.5 19.5 12Z" fill="#d9a83e" stroke="#f6dc8a" stroke-width="1" />
+        <rect x="11" y="17.5" width="10" height="6" fill="#9c2f35" />
+        <path d="M11 20h10" stroke="#5e1d22" stroke-width="1.2" />
+        <circle cx="16" cy="11.5" r="1.6" fill="#f6dc8a" />
+        <path d="M8.5 26.5h15" stroke="#5e4d34" stroke-width="1" />
+      </g>
+    </g>
+    <polygon class="arrow" points="39.6,143.9 49.2,127.1 54.7,130.3 53.6,111.2 36.5,119.8 42.0,122.9 32.3,139.7" fill="#f3dfa8" fill-opacity=".85" />
+    <polygon class="arrow" points="251.6,53.9 198.0,84.9 194.8,79.4 186.2,96.5 205.3,97.6 202.2,92.1 255.8,61.1" fill="#f09a78" fill-opacity=".85" />
+    <g transform="translate(29.44 153)"><g class="chip" style="animation-delay:120ms" transform="">
+          <circle r="22" fill="url(#player-chip)" stroke="#b2ceaa" stroke-width="1.5" />
+          <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
+          
+          <g transform="translate(-12 -15)" fill="none" stroke="#e9e5ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 3.5 9.5 14M20 3.5h-3.2L7.5 12.8M20 3.5v3.2l-9.3 9.3M5.5 11.5l7 7M8 16.5 3.5 21" />
+          </g>
+        </g></g>
+    <g transform="translate(147.22 153)"><g class="chip" style="animation-delay:190ms" transform="scale(1.15)">
+          <circle r="22" fill="url(#player-chip)" stroke="#b2ceaa" stroke-width="1.5" />
+          <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
+          <circle r="24" fill="none" stroke="#f3dfa8" stroke-width="1.6" stroke-dasharray="4 4" />
+          <g transform="translate(-12 -15)" fill="none" stroke="#f0d38e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 6 4 4 5-7 5 7 4-4-2 12H5L3 6ZM6 21h12" />
+          </g>
+        </g></g>
+    <g transform="translate(58.89 204)"><g class="chip" style="animation-delay:260ms" transform="">
+          <circle r="22" fill="url(#player-chip)" stroke="#b2ceaa" stroke-width="1.5" />
+          <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
+          
+          <g transform="translate(-12 -15)" fill="none" stroke="#e9e5ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3c14 0 14 18 0 18V3Zm0 9h16m-4-4 4 4-4 4" />
+          </g>
+        </g></g>
+    <g transform="translate(117.78 0)"><g class="chip" style="animation-delay:330ms" transform="">
+          <path d="m0-23 20 11v24L0 23-20 12v-24Z" fill="url(#enemy-chip)" stroke="#f09a78" stroke-width="1.5" />
+          <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
+          
+          <g transform="translate(-12 -15)" fill="none" stroke="#ffe1d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 3.5 9.5 14M20 3.5h-3.2L7.5 12.8M20 3.5v3.2l-9.3 9.3M5.5 11.5l7 7M8 16.5 3.5 21" />
+          </g>
+        </g></g>
+    <g transform="translate(265 51)"><g class="chip" style="animation-delay:400ms" transform="">
+          <path d="m0-23 20 11v24L0 23-20 12v-24Z" fill="url(#enemy-chip)" stroke="#f09a78" stroke-width="1.5" />
+          <circle r="17.5" fill="none" stroke="#f5e5bf" stroke-opacity=".15" />
+          
+          <g transform="translate(-12 -15)" fill="none" stroke="#ffe1d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3c14 0 14 18 0 18V3Zm0 9h16m-4-4 4 4-4 4" />
+          </g>
+        </g></g>
+</svg>
         </a>
           <div class="actions">
             <svg class="mark" viewBox="-256 -256 512 512" aria-hidden="true" focusable="false">
@@ -417,5 +424,8 @@
         ><span class="en">Privacy policy</span><span class="fr">Règles de confidentialité</span></a
       >
     </footer>
+  
+    <script type="application/json" id="bellirion-battle">{"seed":"tutorial-v2-1","setup":{"biome":"verdant","hazardsOn":false,"map":["_.....",".^..~.",".f.T.f",".~..^.","......","...f._"],"initiative":[{"side":"player","index":0},{"side":"enemy","index":0},{"side":"player","index":1},{"side":"enemy","index":1},{"side":"player","index":2},{"side":"enemy","index":2}],"player":[{"kind":"swordsman","col":2,"row":4},{"kind":"archer","col":1,"row":5},{"kind":"king","col":2,"row":5}],"enemy":[{"kind":"swordsman","col":2,"row":1},{"kind":"archer","col":3,"row":0},{"kind":"king","col":2,"row":0}]},"step":620,"hold":2200,"actions":[{"type":"special","target":{"q":2,"r":1},"destination":{"q":1,"r":2}},{"type":"move","q":2,"r":2},{"type":"move","q":1,"r":2},{"type":"special","target":{"q":0,"r":5},"destination":{"q":0,"r":4}},{"type":"move","q":-2,"r":5},{"type":"special","target":{"q":0,"r":4}},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"special","target":{"q":0,"r":4}},{"type":"endTurn"},{"type":"move","q":3,"r":1},{"type":"endTurn"},{"type":"special","target":{"q":3,"r":1},"destination":{"q":2,"r":2}},{"type":"endTurn"},{"type":"move","q":0,"r":4},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"move","q":3,"r":2},{"type":"special","target":{"q":2,"r":2}},{"type":"move","q":2,"r":1},{"type":"move","q":2,"r":2},{"type":"endTurn"},{"type":"special","target":{"q":3,"r":2}},{"type":"move","q":2,"r":0},{"type":"move","q":2,"r":4},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":0}},{"type":"endTurn"},{"type":"special","target":{"q":2,"r":2}},{"type":"endTurn"},{"type":"endTurn"},{"type":"move","q":2,"r":2},{"type":"endTurn"},{"type":"move","q":2,"r":1},{"type":"special","target":{"q":2,"r":4}},{"type":"move","q":2,"r":5},{"type":"endTurn"},{"type":"endTurn"},{"type":"move","q":3,"r":2},{"type":"endTurn"},{"type":"move","q":4,"r":2},{"type":"endTurn"}]}</script>
+    <script defer src="/landing-board.js"></script>
   </body>
 </html>
