@@ -1,9 +1,9 @@
 # bellirion.com
 
 The presentation page for [bellirion.com](https://bellirion.com): one static
-HTML file, no build step, no external requests. GitHub Pages serves it from
-`main:/`. Everything a visitor needs is in the HTML except one script that plays
-the board and the self-hosted wordmark font.
+HTML file, no build step. GitHub Pages serves it from `main:/`. Everything a
+visitor needs is in the HTML except one script that plays the board and the
+self-hosted wordmark font; the analytics script is the only other request.
 
 The game itself is not here. It lives at
 [app.bellirion.com](https://app.bellirion.com), in its own repository; this page
@@ -49,6 +49,21 @@ visitor sees without JavaScript or with reduced motion turned on, so it must
 stay in the markup, inside the `<a class="board">`. Regenerating the still is
 `make -C <game> landing-board`, and its viewBox sets the `aspect-ratio` in
 `.board`, which reserves the box before the script runs.
+
+## Analytics
+
+Umami, self-hosted at <https://umami.glenan.quimerch.com>, behind Authelia,
+counts visits and what visitors do with them: the board, the "Play now" button
+and the beta button each carry a named event, stamped with the language the
+visitor read and whether the board animated for them. `index.html` holds the
+website id and those event names.
+
+It sets no cookie and stores nothing on the device, so the page needs no consent
+banner.
+
+Umami drops bot user agents, which includes headless Chrome. Check the events
+from a browser that is not headless, against the deployed page: a local or
+headless run reaches `/api/send`, gets a 200, and records nothing.
 
 ## DNS
 
